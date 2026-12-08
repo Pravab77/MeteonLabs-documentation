@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyclone analysis | MeteonLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="index.html" aria-label="MeteonLabs home">
+          <div class="brand-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4C13 4 5 13 5 24s8 20 19 20 19-9 19-20S35 4 24 4Z" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M11 27c6-1 8-9 14-9 5 0 7 5 12 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M13 34c5-1 7-6 12-6 4 0 6 3 10 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="31" cy="12" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>MeteonLabs</span>
+        </a>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+        <a class="btn btn-dark" href="analysis.html" aria-current="page">Cyclone analysis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap page-head">
+
+      <div class="head-row">
+        <div class="head-main">
+          <h1>Cyclone analysis</h1>
+          <p class="lead">Choose a district and a cyclone, then review flood, wind and storm surge exposure. Odisha pilot.</p>
+
+      <div class="glass controls">
+        <div class="field">
+          <label for="district">District</label>
+          <select id="district">
+            <option value="angul">Angul</option>
+            <option value="balangir">Balangir</option>
+            <option value="balasore">Balasore</option>
+            <option value="bargarh">Bargarh</option>
+            <option value="bhadrak">Bhadrak</option>
+            <option value="bhubaneswar" selected>Bhubaneswar</option>
+            <option value="boudh">Boudh</option>
+            <option value="cuttack">Cuttack</option>
+            <option value="deogarh">Deogarh</option>
+            <option value="dhenkanal">Dhenkanal</option>
+            <option value="gajapati">Gajapati</option>
+            <option value="ganjam">Ganjam</option>
+            <option value="jagatsinghpur">Jagatsinghpur</option>
+            <option value="jajpur">Jajpur</option>
+            <option value="jharsuguda">Jharsuguda</option>
+            <option value="kalahandi">Kalahandi</option>
+            <option value="kandhamal">Kandhamal</option>
+            <option value="kendrapara">Kendrapara</option>
+            <option value="keonjhar">Keonjhar</option>
+            <option value="khordha">Khordha</option>
+            <option value="koraput">Koraput</option>
+            <option value="malkangiri">Malkangiri</option>
+            <option value="mayurbhanj">Mayurbhanj</option>
+            <option value="nabarangpur">Nabarangpur</option>
+            <option value="nayagarh">Nayagarh</option>
+            <option value="nuapada">Nuapada</option>
+            <option value="puri">Puri</option>
+            <option value="rayagada">Rayagada</option>
+            <option value="sambalpur">Sambalpur</option>
+            <option value="subarnapur">Subarnapur</option>
+            <option value="sundargarh">Sundargarh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="event">Cyclone</label>
+          <select id="event">
+            <option value="fani-2019">Cyclone Fani (2019)</option>
+            <option value="yaas-2021">Cyclone Yaas (2021)</option>
+            <option value="phailin-2013">Cyclone Phailin (2013)</option>
+            <option value="live">Live forecast</option>
+          </select>
+        </div>
+        <button class="btn btn-dark" id="run" type="button">Run analysis</button>
+      </div>
+      <p class="status" id="status" role="status">Pick a district and cyclone, then run the analysis.</p>
+        </div>
+        <div class="radar" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <span class="axis-h"></span><span class="axis-v"></span>
+          <span class="sweep"></span>
+          <span class="ping"></span><span class="ping p2"></span>
+          <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+          <span class="eye"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Analysis type">
+        <button class="tab" role="tab" id="tab-flood" aria-selected="true" aria-controls="panel-flood" data-tab="flood">Flood damage analysis</button>
+        <button class="tab" role="tab" id="tab-wind" aria-selected="false" aria-controls="panel-wind" data-tab="wind" tabindex="-1">Wind damage analysis</button>
+        <button class="tab" role="tab" id="tab-surge" aria-selected="false" aria-controls="panel-surge" data-tab="surge" tabindex="-1">Storm surge analysis</button>
+      </div>
+
+      <!-- FLOOD -->
+      <div class="panel" id="panel-flood" role="tabpanel" aria-labelledby="tab-flood">
+        <div class="panel-grid">
+          <div class="glass map-box">Flood map appears here<br>(MapLibre, added later)</div>
+          <div class="metrics">
+            <div class="glass metric"><span class="label">Flooded area</span><strong data-metric="flood.areaKm2">--</strong><span class="unit">km²</span></div>
+            <div class="glass metric"><span class="label">Max water depth</span><strong data-metric="flood.maxDepthM">--</strong><span class="unit">metres</span></div>
+            <div class="glass metric"><span class="label">People exposed</span><strong data-metric="flood.populationExposed">--</strong><span class="unit">people</span></div>
+            <div class="glass metric"><span class="label">Roads exposed</span><strong data-metric="flood.roadsKm">--</strong><span class="unit">km</span></div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <div class="glass info">
+            <h3>Risk level</h3>
+            <span class="pill" data-risk="flood.risk">Not run</span>
+          </div>
+          <div class="glass info">
+            <h3>Data behind this tab</h3>
+            <ul>
+              <li>Observed flooding: Prithvi on Sentinel-2, Copernicus GFM on Sentinel-1</li>
+              <li>Forecast: IMD rainfall, ECMWF, GloFAS</li>
+              <li>Terrain, population, roads: Copernicus DEM, WorldPop, OpenStreetMap</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIND -->
+      <div class="panel" id="panel-wind" role="tabpanel" aria-labelledby="tab-wind" hidden>
+        <div class="panel-grid">
+          <div class="glass map-box">Wind hazard map appears here<br>(MapLibre, added later)</div>
+          <div class="metrics">
+            <div class="glass metric"><span class="label">Max wind speed</span><strong data-metric="wind.maxKmh">--</strong><span class="unit">km/h</span></div>
+            <div class="glass metric"><span class="label">Wind hazard score</span><strong data-metric="wind.hazardScore">--</strong><span class="unit">0 to 100</span></div>
+            <div class="glass metric"><span class="label">Buildings exposed</span><strong data-metric="wind.buildingsExposed">--</strong><span class="unit">buildings</span></div>
+            <div class="glass metric"><span class="label">People exposed</span><strong data-metric="wind.populationExposed">--</strong><span class="unit">people</span></div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <div class="glass info">
+            <h3>Risk level</h3>
+            <span class="pill" data-risk="wind.risk">Not run</span>
+          </div>
+          <div class="glass info">
+            <h3>Data behind this tab</h3>
+            <ul>
+              <li>IMD cyclone track, wind and uncertainty cone</li>
+              <li>ECMWF IFS wind and pressure forecasts</li>
+              <li>Buildings and population from OpenStreetMap and WorldPop</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORM SURGE -->
+      <div class="panel" id="panel-surge" role="tabpanel" aria-labelledby="tab-surge" hidden>
+        <div class="panel-grid">
+          <div class="glass map-box">Storm surge map appears here<br>(MapLibre, added later)</div>
+          <div class="metrics">
+            <div class="glass metric"><span class="label">Surge height</span><strong data-metric="surge.heightM">--</strong><span class="unit">metres</span></div>
+            <div class="glass metric"><span class="label">Coastal area inundated</span><strong data-metric="surge.areaKm2">--</strong><span class="unit">km²</span></div>
+            <div class="glass metric"><span class="label">People in surge zone</span><strong data-metric="surge.populationExposed">--</strong><span class="unit">people</span></div>
+            <div class="glass metric"><span class="label">Peak surge time</span><strong data-metric="surge.peakTime">--</strong><span class="unit">local time</span></div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <div class="glass info">
+            <h3>Risk level</h3>
+            <span class="pill" data-risk="surge.risk">Not run</span>
+          </div>
+          <div class="glass info">
+            <h3>Data behind this tab</h3>
+            <ul>
+              <li>Coastal surge model: ADCIRC + SWAN (to be set up)</li>
+              <li>Cyclone track and pressure: IMD and ECMWF</li>
+              <li>Coastal terrain: Copernicus DEM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Risk levels">
+        <span>Risk levels:</span>
+        <span class="pill lv-low">Low</span>
+        <span class="pill lv-moderate">Moderate</span>
+        <span class="pill lv-high">High</span>
+        <span class="pill lv-very-high">Very high</span>
+        <span class="pill lv-critical">Critical</span>
+      </div>
+      <p class="status">These tabs show hazard and exposure. They do not claim a confirmed count of damaged houses.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <span>&copy; 2026 MeteonLabs</span>
+        <span>Odisha pilot. Sample layout, no live data yet.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="analysis.js"></script>
+</body>
+</html>

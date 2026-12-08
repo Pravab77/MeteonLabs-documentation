@@ -1,0 +1,41 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Django
+db.sqlite3
+staticfiles/
+
+# Data files
+data/*.csv
+data/*.grib
+data/*.grib2
+data/*.idx
+
+# Generated files
+*.log
+*.tmp
+*.cache
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Refactoring tools
+.refact/

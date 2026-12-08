@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeteonLabs | Cyclone and flood detection, starting with Odisha</title>
+  <meta name="description" content="MeteonLabs builds cyclone and flood detection, starting with Odisha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="#top" aria-label="Meteon Labs home">
+          <div class="brand-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4C13 4 5 13 5 24s8 20 19 20 19-9 19-20S35 4 24 4Z"
+                    stroke="currentColor" stroke-width="2.5"/>
+              <path d="M11 27c6-1 8-9 14-9 5 0 7 5 12 4"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M13 34c5-1 7-6 12-6 4 0 6 3 10 2"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="31" cy="12" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>MeteonLabs</span>
+        </a>
+        <ul>
+          <li><a href="#odisha">Odisha</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-dark" href="analysis.html">Cyclone analysis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <div class="wrap hero">
+      <div class="hero-grid">
+
+        <!-- left: headline and search -->
+        <div>
+          <h1>Cyclone and flood detection, starting with Odisha</h1>
+          <p class="lead">Check the weather where you are, or search any city. Meteon Labs combines satellite imagery, official forecasts and AI to show where cyclones and floods are, and who they could affect.</p>
+
+          <div class="search-wrap">
+            <div class="search glass">
+              <label for="place" class="sr">Search a city</label>
+              <input id="place" type="text" placeholder="Search a city, town or village" autocomplete="off">
+              <button class="btn btn-dark" id="searchBtn" type="button">Search</button>
+            </div>
+            <ul class="suggest" id="suggest" hidden></ul>
+          </div>
+
+          <div class="chips" aria-label="Quick Odisha cities">
+            <button class="chip" type="button" data-name="Bhubaneswar" data-lat="20.2961" data-lon="85.8245">Bhubaneswar</button>
+            <button class="chip" type="button" data-name="Puri" data-lat="19.8135" data-lon="85.8312">Puri</button>
+            <button class="chip" type="button" data-name="Cuttack" data-lat="20.4625" data-lon="85.8830">Cuttack</button>
+            <button class="chip" type="button" data-name="Balasore" data-lat="21.4934" data-lon="86.9135">Balasore</button>
+            <button class="chip" type="button" data-name="Sambalpur" data-lat="21.4669" data-lon="83.9812">Sambalpur</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+
+        <!-- right: live weather card -->
+        <div class="glass wx" aria-label="Current weather">
+          <div class="wx-head">
+            <div>
+              <h2 id="wxCity">Loading...</h2>
+              <p class="tag" id="wxSub"></p>
+            </div>
+            <button class="btn btn-light small" id="locBtn" type="button">Use my location</button>
+          </div>
+
+          <div class="wx-now">
+            <div class="wx-icon" id="wxIcon"></div>
+            <div>
+              <div class="wx-temp"><span id="wxTemp">--</span><span class="deg">°C</span></div>
+              <div class="wx-desc" id="wxDesc">--</div>
+              <div class="tag">Feels like <b id="wxFeels">--</b>°C &nbsp; High <b id="wxHigh">--</b>° &nbsp; Low <b id="wxLow">--</b>°</div>
+            </div>
+          </div>
+
+          <div class="wx-grid">
+            <div class="stat"><span>Humidity</span><b id="stHumidity">--</b></div>
+            <div class="stat"><span>Wind</span><b id="stWind">--</b></div>
+            <div class="stat"><span>Wind gusts</span><b id="stGust">--</b></div>
+            <div class="stat"><span>Pressure</span><b id="stPressure">--</b></div>
+            <div class="stat"><span>Rain chance today</span><b id="stRain">--</b></div>
+            <div class="stat"><span>UV index (max)</span><b id="stUv">--</b></div>
+            <div class="stat"><span>Sunrise</span><b id="stSunrise">--</b></div>
+            <div class="stat"><span>Sunset</span><b id="stSunset">--</b></div>
+          </div>
+
+          <h3 class="wx-title">Next hours</h3>
+          <div class="hour-strip" id="hours"></div>
+
+          <h3 class="wx-title">Next 5 days</h3>
+          <div class="days" id="days"></div>
+
+          <p class="tag wx-foot"><span id="wxUpdated"></span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></p>
+        </div>
+
+      </div>
+    </div>
+
+    <section id="odisha">
+      <div class="wrap">
+        <h2 class="title">Odisha cyclone and flood intelligence</h2>
+        <p class="sub">Odisha is our first region, with the rest of India to follow. We combine official forecasts, satellite imagery and pretrained geospatial AI, and keep three things separate so you always know what you are looking at.</p>
+        <div class="layers">
+          <article class="glass card"><h3>Observed</h3><p>Flooding that satellites have actually detected.</p></article>
+          <article class="glass card"><h3>Forecast</h3><p>How likely flooding is, with the uncertainty shown.</p></article>
+          <article class="glass card"><h3>Impact</h3><p>The people, roads and buildings that could be exposed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="glass cta">
+          <h2>Contact  MeteonLabs</h2>
+          <p>Questions or ideas? Write to us at your-email@meteonlabs.com</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="#top" aria-label="Meteon Labs home">
+          <div class="brand-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4C13 4 5 13 5 24s8 20 19 20 19-9 19-20S35 4 24 4Z"
+                    stroke="currentColor" stroke-width="2.5"/>
+              <path d="M11 27c6-1 8-9 14-9 5 0 7 5 12 4"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M13 34c5-1 7-6 12-6 4 0 6 3 10 2"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="31" cy="12" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <span>MeteonLabs</span>
+        </a>
+        <span>Bhubaneswar, India. Contact: your-email@meteonlabs.com</span>
+        <span>&copy; 2026 MeteonLabs. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="weather.js"></script>
+</body>
+</html>
